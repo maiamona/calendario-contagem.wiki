@@ -1,0 +1,475 @@
+Welcome to the calendario-contagem wiki!
+npm run dev
+ng serve
+
+Claro. Vamos fazer isso passo a passo, usando o seu projeto calendario-contagem como exemplo.
+A ideia é aprender 4 coisas:
+1.	Criar um repositório no GitHub 
+2.	Enviar o projeto do VS Code para o GitHub (push) 
+3.	Baixar/extrair o projeto do GitHub para o VS Code 
+4.	Clonar o projeto numa nova máquina onde ele não existe 
+Vou assumir que você está usando Windows + VS Code + Git Bash.
+________________________________________
+1. O que vamos fazer
+Imagine que seu projeto está atualmente aqui:
+Documents/
+└── calendario-contagem/
+    ├── frontend/
+    └── backend/
+Vamos transformar isso em:
+GitHub
+   │
+   │ push
+   ▼
+calendario-contagem
+   │
+   ├── frontend
+   └── backend
+Depois, numa outra máquina:
+GitHub
+   │
+   │ clone
+   ▼
+calendario-contagem/
+________________________________________
+2. Primeiro: verificar se o Git está instalado
+Abra o Git Bash ou o terminal do VS Code.
+Digite:
+git --version
+Deve aparecer algo parecido com:
+git version 2.x.x
+Se aparecer a versão, está tudo certo.
+________________________________________
+3. Configurar seu nome e email no Git
+Se for a primeira vez que usa Git nessa máquina:
+git config --global user.name "Mona Garcia"
+Depois:
+git config --global user.email "SEU_EMAIL_DO_GITHUB"
+Por exemplo:
+git config --global user.name "Mona Garcia"
+git config --global user.email "mona@gmail.com"
+Para verificar:
+git config --global user.name
+e:
+git config --global user.email
+________________________________________
+4. Criar o repositório no GitHub
+Entre no GitHub e faça login.
+No GitHub:
+Passo 1
+Clique no botão:
++
+no canto superior direito.
+Depois:
+New repository
+________________________________________
+Passo 2 — Nome do repositório
+Digite:
+calendario-contagem
+Pode colocar uma descrição:
+Sistema de calendário e contagem regressiva desenvolvido com Angular, Node.js e MySQL.
+Escolha:
+Public
+ou:
+Private
+Se for um projeto pessoal ou acadêmico, pode usar Private se não quiser que outras pessoas vejam o código.
+________________________________________
+Passo 3 — Muito importante
+Na criação do repositório, não marque:
+Add a README file
+Também não precisa adicionar .gitignore pelo GitHub agora.
+Deixe o repositório vazio.
+Depois clique:
+Create repository
+________________________________________
+5. Abrir o projeto no VS Code
+No Git Bash:
+cd ~/Documents/calendario-contagem
+Confira:
+ls
+Você deve ver algo parecido com:
+backend
+frontend
+Agora abra o projeto no VS Code:
+code .
+________________________________________
+6. Criar o Git dentro do projeto
+Ainda dentro de:
+~/Documents/calendario-contagem
+execute:
+git init
+Deve aparecer algo como:
+Initialized empty Git repository
+Isso criou uma pasta oculta:
+.git
+Essa pasta controla o histórico do projeto.
+________________________________________
+7. Criar o .gitignore
+Esse passo é muito importante, principalmente porque seu projeto possui Node.js.
+Na raiz:
+calendario-contagem/
+crie um arquivo chamado:
+.gitignore
+Coloque:
+# Dependências Node
+node_modules/
+
+# Angular
+.angular/
+dist/
+out-tsc/
+
+# Ambiente
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+Atenção ao .env
+No seu projeto existe um:
+backend/.env
+Ele contém informações como:
+DB_USER
+DB_PASSWORD
+DB_NAME
+Não devemos enviar esse arquivo para o GitHub.
+Por isso colocamos:
+.env
+.env.*
+________________________________________
+8. Verificar o que será enviado
+Execute:
+git status
+Você verá os arquivos que o Git encontrou.
+Por exemplo:
+Untracked files:
+    backend/
+    frontend/
+Se aparecer:
+.env
+significa que o .gitignore não está funcionando corretamente. Não faça o commit ainda.
+________________________________________
+9. Adicionar os arquivos ao Git
+Agora:
+git add .
+O ponto . significa:
+adicionar todos os arquivos do projeto.
+Depois confira:
+git status
+________________________________________
+10. Fazer o primeiro commit
+Agora:
+git commit -m "Primeiro commit do projeto calendario-contagem"
+Você deverá receber uma mensagem semelhante a:
+[master ...] Primeiro commit do projeto calendario-contagem
+________________________________________
+11. Alterar o nome da branch para main
+É recomendado usar main:
+git branch -M main
+________________________________________
+12. Ligar o projeto ao GitHub
+Agora precisamos informar ao Git onde está o repositório.
+No GitHub, depois de criar o repositório, você verá uma URL parecida com:
+https://github.com/SEU_USUARIO/calendario-contagem.git
+Execute:
+git remote add origin https://github.com/SEU_USUARIO/calendario-contagem.git
+Por exemplo:
+git remote add origin https://github.com/monagarcia/calendario-contagem.git
+Use a URL do seu próprio repositório.
+Para verificar:
+git remote -v
+Deve aparecer:
+origin  https://github.com/SEU_USUARIO/calendario-contagem.git (fetch)
+origin  https://github.com/SEU_USUARIO/calendario-contagem.git (push)
+________________________________________
+13. Enviar o projeto para o GitHub
+Agora vem o famoso:
+git push -u origin main
+Na primeira vez, o GitHub poderá pedir autenticação.
+Depois do envio, atualize a página do seu repositório no GitHub.
+Você deverá encontrar:
+calendario-contagem
+│
+├── backend
+├── frontend
+├── .gitignore
+└── ...
+🎉 Seu projeto agora está guardado no GitHub.
+________________________________________
+14. Como guardar alterações futuras
+Essa é uma das partes mais importantes.
+Imagine que amanhã você alterou:
+frontend/src/app/adicionar-dias/adicionar-dias.ts
+Você não precisa criar outro repositório.
+Faça:
+git status
+Depois:
+git add .
+Depois:
+git commit -m "Atualiza calculadora de dias"
+E finalmente:
+git push
+Pronto.
+O GitHub receberá a nova versão.
+________________________________________
+15. Fluxo que você deve decorar
+Sempre que fizer alterações:
+Alterar código
+     ↓
+git status
+     ↓
+git add .
+     ↓
+git commit -m "mensagem"
+     ↓
+git push
+     ↓
+GitHub atualizado
+Os três comandos principais são:
+git add .
+git commit -m "Minha alteração"
+git push
+________________________________________
+16. Agora: como trazer o projeto do GitHub para o VS Code
+Existem duas situações diferentes.
+Situação A — O projeto já existe na máquina
+Você simplesmente atualiza:
+git pull
+Por exemplo:
+cd ~/Documents/calendario-contagem
+git pull
+Isso baixa as alterações que estão no GitHub.
+________________________________________
+17. Situação B — O projeto não existe na máquina
+Essa é a situação que você perguntou sobre uma nova máquina.
+Imagine que você comprou outro computador.
+Nele não existe:
+calendario-contagem
+Primeiro instale:
+•	Git 
+•	Node.js 
+•	VS Code 
+Depois abra o Git Bash.
+________________________________________
+18. Clonar o projeto
+Vá para a pasta onde deseja guardar o projeto.
+Por exemplo:
+cd ~/Documents
+Agora execute:
+git clone https://github.com/SEU_USUARIO/calendario-contagem.git
+Por exemplo:
+git clone https://github.com/monagarcia/calendario-contagem.git
+O Git vai criar:
+Documents/
+└── calendario-contagem/
+________________________________________
+19. Entrar no projeto
+cd calendario-contagem
+Confira:
+ls
+Você deverá encontrar:
+backend
+frontend
+________________________________________
+20. Abrir no VS Code
+Digite:
+code .
+O projeto será aberto no VS Code.
+________________________________________
+21. Mas existe um detalhe muito importante: node_modules
+Lembra que colocamos:
+node_modules/
+Isso significa que o GitHub não vai guardar node_modules.
+Isso é correto.
+Na nova máquina você precisa instalar novamente as dependências.
+________________________________________
+22. Instalar dependências do backend
+Abra o terminal do VS Code.
+Entre no backend:
+cd backend
+Execute:
+npm install
+O npm vai ler:
+backend/package.json
+e instalar tudo novamente.
+Depois:
+cd ..
+________________________________________
+23. Instalar dependências do frontend
+Entre:
+cd frontend
+Execute:
+npm install
+Depois:
+cd ..
+Agora a estrutura terá novamente:
+calendario-contagem/
+│
+├── backend/
+│   ├── node_modules/
+│   ├── package.json
+│   └── ...
+│
+└── frontend/
+    ├── node_modules/
+    ├── package.json
+    └── ...
+________________________________________
+24. Outro detalhe importante: .env
+Como não enviamos:
+backend/.env
+para o GitHub, na nova máquina precisamos criá-lo novamente.
+No:
+backend/.env
+coloque as configurações do MySQL:
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=SUA_SENHA
+DB_NAME=calendario_db
+DB_PORT=3306
+PORT=3000
+Troque:
+SUA_SENHA
+pela senha do MySQL da nova máquina.
+________________________________________
+25. Criar o banco MySQL na nova máquina
+O GitHub guarda o código, mas não guarda automaticamente o banco MySQL.
+Então na nova máquina você precisa criar:
+CREATE DATABASE calendario_db;
+
+USE calendario_db;
+
+CREATE TABLE datas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    data_final DATE NOT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+Depois o backend poderá conectar ao banco.
+________________________________________
+26. Executar o backend
+No VS Code:
+cd ~/Documents/calendario-contagem/backend
+Execute:
+npm run dev
+Você deverá ter:
+Servidor funcionando em http://localhost:3000
+________________________________________
+27. Executar o frontend
+Abra outro terminal no VS Code.
+cd ~/Documents/calendario-contagem/frontend
+Como seu projeto Angular está usando SSR, você pode executar:
+npm run build
+Depois:
+npm run serve:ssr:frontend
+E abrir:
+http://localhost:4000
+________________________________________
+28. Resumo completo para uma nova máquina
+Quando comprar/tiver outra máquina, a sequência será:
+1 — Instalar Git
+Verificar:
+git --version
+2 — Instalar Node.js
+Verificar:
+node --version
+3 — Instalar VS Code
+4 — Clonar
+cd ~/Documents
+git clone https://github.com/SEU_USUARIO/calendario-contagem.git
+5 — Entrar
+cd calendario-contagem
+6 — Abrir VS Code
+code .
+7 — Backend
+cd backend
+npm install
+8 — Frontend
+cd ../frontend
+npm install
+9 — Criar novamente:
+backend/.env
+10 — Criar o banco MySQL
+calendario_db
+11 — Executar backend
+cd ../backend
+npm run dev
+12 — Executar frontend
+Outro terminal:
+cd ../frontend
+npm run build
+npm run serve:ssr:frontend
+________________________________________
+29. Diferença entre clone, pull e push
+Essa diferença é muito importante:
+Comando	O que faz
+git clone	Baixa o projeto do GitHub pela primeira vez
+git pull	Atualiza um projeto que já existe na máquina
+git add .	Prepara alterações
+git commit	Registra uma versão das alterações
+git push	Envia alterações para o GitHub
+Pense assim:
+             GITHUB
+                ▲
+                │
+              push
+                │
+        ┌───────┴───────┐
+        │               │
+   COMPUTADOR 1    COMPUTADOR 2
+        │               │
+       pull            clone
+        │               │
+        └───────┬───────┘
+                │
+             PROJETO
+________________________________________
+30. O mais importante para o seu projeto
+No seu caso, eu recomendo que o repositório fique assim:
+calendario-contagem/
+│
+├── backend/
+│   ├── config/
+│   ├── routes/
+│   ├── server.js
+│   ├── package.json
+│   └── .env             ← NÃO enviar
+│
+├── frontend/
+│   ├── src/
+│   ├── angular.json
+│   ├── package.json
+│   └── ...
+│
+├── .gitignore
+└── README.md             ← podemos criar depois
+E no GitHub:
+calendario-contagem
+│
+├── backend
+├── frontend
+├── .gitignore
+└── README.md
+Não devem ir para o GitHub:
+node_modules/
+.env
+dist/
+.angular/
+CREATE TABLE datas (
+    id INT NOT NULL AUTO_INCREMENT,
+    data_final DATE NOT NULL,
+    criado_em TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);
+
