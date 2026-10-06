@@ -466,10 +466,16 @@ node_modules/
 .env
 dist/
 .angular/
+
+CREATE DATABASE calendario;
+
+USE calendario;
+
 CREATE TABLE datas (
     id INT NOT NULL AUTO_INCREMENT,
-    data_final DATE NOT NULL,
+    data_final DATETIME NOT NULL,
     criado_em TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id)
 );
 
+DESCRIBE datas;
