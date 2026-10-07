@@ -479,3 +479,12 @@ CREATE TABLE datas (
 );
 
 DESCRIBE datas;
+
+
+
+
+
+
+
+
+ALTER TABLE datas MODIFY COLUMN data_final DATETIME NOT NULL;
